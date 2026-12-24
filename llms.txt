@@ -1,0 +1,14 @@
+# SuperMacaw mobile setup
+
+Source of truth: https://supermacaw.com/docs/mobile-sdks
+For API details, read https://supermacaw.com/docs/llms-full.txt and the current README.
+
+Inspect my project’s platform versions, native build, routing, authentication and subscription providers first. Use my dashboard’s smpk_ publishable key and optional verified host. Preserve existing app routes and signup behavior. Do not request or print private credentials, real customer IDs, complete referral URLs or webhook bodies. Resolve dependencies from the verified repository or package version. Never embed a signing key or provider secret in the app.
+
+Start one client only after consent. For iOS explain the purpose via NSUserTrackingUsageDescription and obtain ATT authorization. Continue serving users who decline. Verify association files and configure the exact /sm/PUBLIC_KEY path. Configure the browser fallback using a fixed SuperMacaw redirect with an encoded partner reference. Recover iOS referrals only via an explicit link, entered code or signed-in account handoff. Never read the clipboard or fingerprint devices.
+
+Use the Swift Package Manager product SuperMacaw. Create one actor via try SuperMacaw(publishableKey:linkHost:test:). Call try await start(url:) for initial launch and handleURL(_:) on incoming Universal Links. Route via SwiftUI or UIKit without duplicate handlers.
+
+Resolve referrals before signing the account. Call identify for login, signup for confirmed new registrations, and send installId to my authenticated server. Derive one opaque customer ID from the server session, share it with RevenueCat or Superwall and sign mobile.verify on my backend. Only claim verifiedInstall with independent trusted evidence and anti-replay checks. Use verified webhooks for every financial event.
+
+Run tests with test=true on client and server. Verify matched and unmatched cold and warm opens, denial, retries, mismatched mode, duplicate signup, two-provider duplicate transaction, renewal and refund. Keep production data unchanged. Report concrete results, unsupported cases, exact files changed, remaining device tests, domain configuration and store settings in plain language.

@@ -1,0 +1,20 @@
+name: PartnerDemo
+packages:
+  SuperMacaw:
+    path: ../..
+targets:
+  PartnerDemo:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources: [PartnerDemo.swift]
+    dependencies:
+      - package: SuperMacaw
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.supermacawdemo
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSUserTrackingUsageDescription: "Measure which partner referred you to this demo."
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        SWIFT_VERSION: "5.0"
