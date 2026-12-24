@@ -1,4 +1,6 @@
-# SuperMacaw for iOS
+# SuperMacaw for iOS · Beta
+
+Test on a signed device before rolling out. New beta versions may change the API.
 
 Track partner referrals from SwiftUI or UIKit with a Swift actor, Universal Links and explicit deferred handoff. The package uses Foundation and App Tracking Transparency with no external dependencies.
 
