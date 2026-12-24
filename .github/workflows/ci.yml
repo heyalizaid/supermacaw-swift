@@ -2,24 +2,49 @@ name: Swift package
 on:
   push:
     branches: [main]
-    tags: ["[0-9]*.[0-9]*.[0-9]*"]
+    tags: ["[0-9]+.[0-9]+.[0-9]+"]
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check release metadata, tracked files and tag ancestry
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--tracked)
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            git merge-base --is-ancestor HEAD refs/remotes/origin/main
+            args+=(--tag "$GITHUB_REF_NAME")
+          fi
+          git ls-files -z | python3 .github/check_release.py "${args[@]}"
   fixtures:
+    needs: preflight
+    timeout-minutes: 30
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: swift --version
       - run: swift test
   test:
+    needs: preflight
+    timeout-minutes: 30
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: swift test
@@ -30,16 +55,31 @@ jobs:
           xcrun swiftc -sdk "$SDK" -target "$(uname -m)-apple-ios15.0-simulator" -module-name SuperMacaw -emit-module -emit-module-path "$RUNNER_TEMP/SuperMacaw.swiftmodule" Sources/SuperMacaw/*.swift
           xcrun swiftc -sdk "$SDK" -target "$(uname -m)-apple-ios15.0-simulator" -parse-as-library -typecheck -I "$RUNNER_TEMP" Examples/PartnerDemo/PartnerDemo.swift
   release:
-    if: startsWith(github.ref, 'refs/tags/')
-    runs-on: ubuntu-latest
+    if: >-
+      github.repository == 'heyalizaid/supermacaw-swift' &&
+      github.event_name == 'push' && github.ref_type == 'tag' &&
+      github.event.created && !github.event.deleted && !github.event.forced &&
+      vars.RELEASE_APPROVED_TAG == github.ref_name
     needs: [fixtures, test]
+    environment: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     permissions:
       contents: write
-    environment: release
     steps:
-      - name: Create the verified tag release
+      - name: Publish approved GitHub release notes
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           [[ "$GITHUB_REF_NAME" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)" = "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/contents/CHANGELOG.md?ref=$GITHUB_SHA" \
+            -H 'Accept: application/vnd.github.raw+json' | \
+            awk -v tag="$GITHUB_REF_NAME" '/^## / { active = ($0 == "## " tag); next } active { print }' > "$RUNNER_TEMP/notes.md"
+          grep -q '^- ' "$RUNNER_TEMP/notes.md"
+          if ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+              --verify-tag --notes-file "$RUNNER_TEMP/notes.md" --title "SuperMacaw for iOS $GITHUB_REF_NAME"
+          fi

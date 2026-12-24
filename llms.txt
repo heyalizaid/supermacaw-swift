@@ -7,7 +7,7 @@ Inspect my project’s platform versions, native build, routing, authentication 
 
 Start one client only after consent. For iOS explain the purpose via NSUserTrackingUsageDescription and obtain ATT authorization. Continue serving users who decline. Verify association files and configure the exact /sm/PUBLIC_KEY path. Configure the browser fallback using a fixed SuperMacaw redirect with an encoded partner reference. Recover iOS referrals only via an explicit link, entered code or signed-in account handoff. Never read the clipboard or fingerprint devices.
 
-Use the Swift Package Manager product SuperMacaw. Create one actor via try SuperMacaw(publishableKey:linkHost:test:). Call try await start(url:) for initial launch and handleURL(_:) on incoming Universal Links. Route via SwiftUI or UIKit without duplicate handlers.
+Use Swift Package Manager to install https://github.com/heyalizaid/supermacaw-swift.git at exact version 0.1.1. Add the SuperMacaw product to the iOS target. Create one actor via try SuperMacaw(publishableKey:linkHost:test:). Call try await start(url:) for initial launch and handleURL(_:) on incoming Universal Links. Route via SwiftUI or UIKit without duplicate handlers.
 
 Resolve referrals before signing the account. Call identify for login, signup for confirmed new registrations, and send installId to my authenticated server. Derive one opaque customer ID from the server session, share it with RevenueCat or Superwall and sign mobile.verify on my backend. Only claim verifiedInstall with independent trusted evidence and anti-replay checks. Use verified webhooks for every financial event.
 

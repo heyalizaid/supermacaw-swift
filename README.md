@@ -1,21 +1,27 @@
-# SuperMacaw for iOS · Beta 0.1.0
+# SuperMacaw for iOS · Beta 0.1.1
+
+## What is SuperMacaw?
+
+[SuperMacaw](https://supermacaw.com) helps founders run partner programs for websites and mobile apps. Founders can follow a referral through signup, subscription revenue and commission. Partners can check which sales earned them a reward.
+
+This Swift package connects a Universal Link or explicit referral code to a first open and a signed-in account. Your backend confirms the account. Verified transactions from RevenueCat, Superwall or your own payment service determine the sale.
 
 Use this SDK under the [SuperMacaw SDK License](LICENSE). SuperMacaw accounts may test. Live events require active paid coverage, a live program and valid keys.
 
 > **Service availability**
 >
-> The [0.1.0 Swift package](https://github.com/heyalizaid/supermacaw-swift/tree/0.1.0) is available. Mobile support has not yet been deployed to SuperMacaw’s production API. You can install the SDK and build the example now. Live and test requests to the hosted service require the rollout and a brand with mobile tracking enabled. New beta versions may change the API.
+> Mobile support has not yet been deployed to SuperMacaw’s production API. You can install the SDK and build the example now. Live and test requests to the hosted service require the rollout and a brand with mobile tracking enabled. New beta versions may change the API.
 
 Track partner referrals from SwiftUI or UIKit with a Swift actor, Universal Links and explicit deferred handoff. The package uses Foundation and App Tracking Transparency with no external dependencies.
 
 ## Install with Swift Package Manager
 
-Use Swift tools 5.9 or later and iOS 15 or later. In Xcode, [add a package dependency](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app) using `https://github.com/heyalizaid/supermacaw-swift.git`. Select **Exact Version** and enter `0.1.0`. Add the **SuperMacaw** product to your app target. For a local checkout, choose **Add Local** and select this directory.
+Use Swift tools 5.9 or later and iOS 15 or later. In Xcode, [add a package dependency](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app) using `https://github.com/heyalizaid/supermacaw-swift.git`. Select **Exact Version** and enter `0.1.1`. Add the **SuperMacaw** product to your app target. For a local checkout, choose **Add Local** and select this directory.
 
 For a Swift package, include the pinned dependency in your manifest.
 
 ```swift
-.package(url: "https://github.com/heyalizaid/supermacaw-swift.git", exact: "0.1.0")
+.package(url: "https://github.com/heyalizaid/supermacaw-swift.git", exact: "0.1.1")
 ```
 
 Add `.product(name: "SuperMacaw", package: "supermacaw-swift")` to your target dependencies. The package is intended for iOS. The macOS deployment target supports host-side package tests.
