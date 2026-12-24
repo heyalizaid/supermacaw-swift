@@ -1,0 +1,22 @@
+SuperMacaw SDK License
+
+Copyright 2026 SuperMacaw. All rights reserved.
+
+If you have a SuperMacaw account, you and developers working on your behalf
+may install, use and adapt this SDK to integrate your own applications with
+SuperMacaw. You may test in the supported test environment and distribute the
+SDK as part of those applications, including to users who have no SuperMacaw
+account. Keep this notice in copies and in your application's legal notices.
+
+Live tracking requires a qualifying active paid SuperMacaw plan, an enabled
+program and the appropriate application or server credentials. Keep server
+credentials private. If paid access ends, stop sending live events until
+access resumes. Installed copies of your application may remain in use.
+
+This permission does not cover selling or redistributing the SDK on its own
+or bypassing SuperMacaw's access controls. Third-party components retain
+their own licenses. The SDK is provided as is, without warranties to the
+extent permitted by law. Your SuperMacaw service terms continue to apply.
+
+https://supermacaw.com/terms
+

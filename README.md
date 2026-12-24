@@ -1,5 +1,7 @@
 # SuperMacaw for iOS · Beta 0.1.0
 
+Use this SDK under the [SuperMacaw SDK License](LICENSE). SuperMacaw accounts may test. Live events require active paid coverage, a live program and valid keys.
+
 > **Service availability**
 >
 > The [0.1.0 Swift package](https://github.com/heyalizaid/supermacaw-swift/tree/0.1.0) is available. Mobile support has not yet been deployed to SuperMacaw’s production API. You can install the SDK and build the example now. Live and test requests to the hosted service require the rollout and a brand with mobile tracking enabled. New beta versions may change the API.
