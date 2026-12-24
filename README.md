@@ -1,15 +1,19 @@
-# SuperMacaw for iOS · Beta
+# SuperMacaw for iOS · Beta 0.1.0
 
-Test on a signed device before rolling out. New beta versions may change the API.
+> **Service availability**
+>
+> The [0.1.0 Swift package](https://github.com/heyalizaid/supermacaw-swift/tree/0.1.0) is available. Mobile support has not yet been deployed to SuperMacaw’s production API. You can install the SDK and build the example now. Live and test requests to the hosted service require the rollout and a brand with mobile tracking enabled. New beta versions may change the API.
 
 Track partner referrals from SwiftUI or UIKit with a Swift actor, Universal Links and explicit deferred handoff. The package uses Foundation and App Tracking Transparency with no external dependencies.
 
 ## Install with Swift Package Manager
 
-Use Swift tools 5.9 or later and iOS 15 or later. In Xcode choose **File → Add Package Dependencies**, add `https://github.com/heyalizaid/supermacaw-swift.git` and select a published version. Choose the **SuperMacaw** product. For an unreleased checkout choose **Add Local** and select this directory. After the first release a Swift manifest can use the following dependency.
+Use Swift tools 5.9 or later and iOS 15 or later. In Xcode, [add a package dependency](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app) using `https://github.com/heyalizaid/supermacaw-swift.git`. Select **Exact Version** and enter `0.1.0`. Add the **SuperMacaw** product to your app target. For a local checkout, choose **Add Local** and select this directory.
+
+For a Swift package, include the pinned dependency in your manifest.
 
 ```swift
-.package(url: "https://github.com/heyalizaid/supermacaw-swift.git", from: "0.1.0")
+.package(url: "https://github.com/heyalizaid/supermacaw-swift.git", exact: "0.1.0")
 ```
 
 Add `.product(name: "SuperMacaw", package: "supermacaw-swift")` to your target dependencies. The package is intended for iOS. The macOS deployment target supports host-side package tests.
@@ -57,6 +61,8 @@ try await client.track("tutorial.completed")
 Handle `AttributionError` separately from your app’s authentication and checkout errors. Failures never need to block app access. Serialized requests preserve order, and `start` coalesces concurrent startup calls. The client uses an ephemeral HTTPS session with cookies and redirects disabled.
 
 ## Run the SwiftUI test app
+
+The [0.1.0 build checks](https://github.com/heyalizaid/supermacaw-swift/actions/runs/51567611508) ran eight tests on Linux and macOS, built the package for the iOS simulator and type-checked the [SwiftUI example](Examples/PartnerDemo/PartnerDemo.swift). Test Universal Links, permission changes and post-install handoff on a signed device before launch.
 
 Run `swift test` on a Mac. In `Examples/PartnerDemo` run `xcodegen generate` with [XcodeGen](https://github.com/yonaskolb/XcodeGen) installed, then open the generated project. Alternatively, copy `PartnerDemo.swift` into a new iOS 15 SwiftUI project as its only app entry point. Link the local package and add `NSUserTrackingUsageDescription`.
 
@@ -142,4 +148,6 @@ For partner advertising measurement, this SDK declares tracking on `api.supermac
 
 [SuperMacaw](https://supermacaw.com) · [AI agents](https://supermacaw.com/agents) · [Documentation](https://supermacaw.com/docs) · [Help center](https://supermacaw.com/help) · [Contact](https://supermacaw.com/contact)
 
-[Developer guide](https://supermacaw.com/docs/mobile-sdks) · [AI integration instructions](llms.txt)
+[AI integration instructions](llms.txt)
+
+After rollout, see the [Swift guide](https://supermacaw.com/docs/swift), [SDK overview](https://supermacaw.com/docs/mobile-sdks) and [mobile API](https://supermacaw.com/docs/mobile-api).
